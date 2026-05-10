@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmileCare Dental Clinic — Satara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --white: #ffffff;
+      --cream: #fafcff;
+      --light: #f0f7ff;
+      --blue: #1565c0;
+      --sky: #2196f3;
+      --teal: #00bcd4;
+      --navy: #0d1b3e;
+      --muted: #6b7c9e;
+      --text: #1a2340;
+      --gold: #f4b942;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    /* DEMO BANNER */
+    .demo-banner {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+      background: var(--gold); color: var(--navy);
+      text-align: center; padding: 0.45rem 1rem;
+      font-size: 0.76rem; font-weight: 600;
+    }
+    .demo-banner a { color: var(--navy); text-decoration: underline; font-weight: 700; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 32px; width: 100%; z-index: 100;
+      padding: 1rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(33,150,243,0.08);
+      box-shadow: 0 2px 20px rgba(13,27,62,0.06);
+    }
+    .logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+    .logo-mark {
+      width: 38px; height: 38px; background: linear-gradient(135deg, var(--sky), var(--teal));
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .logo-text { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--navy); }
+    .logo-text span { color: var(--sky); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--sky); }
+    .nav-cta { background: var(--sky); color: white; border: none; padding: 0.6rem 1.4rem; border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+    .nav-cta:hover { background: var(--navy); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; padding-top: 110px;
+      display: flex; align-items: center;
+      background: linear-gradient(160deg, var(--navy) 0%, var(--blue) 60%, #1976d2 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '🦷';
+      position: absolute; right: -2rem; bottom: -3rem;
+      font-size: 22rem; opacity: 0.04; pointer-events: none;
+      transform: rotate(-20deg);
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 30%, rgba(0,188,212,0.2) 0%, transparent 55%),
+                  radial-gradient(ellipse at 10% 80%, rgba(33,150,243,0.15) 0%, transparent 45%);
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; padding: 4rem 3rem;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem; align-items: center; position: relative; z-index: 2;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,188,212,0.15); border: 1px solid rgba(0,188,212,0.3);
+      color: var(--teal); padding: 0.35rem 1rem; border-radius: 50px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 4.8rem);
+      font-weight: 700; line-height: 1.1; color: white; margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--teal); }
+    .hero-sub { font-size: 1rem; color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 2.5rem; font-weight: 300; max-width: 480px; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .btn-main { background: var(--teal); color: var(--navy); border: none; padding: 0.9rem 2rem; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+    .btn-main:hover { background: white; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,188,212,0.4); }
+    .btn-ghost { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.25); padding: 0.9rem 2rem; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+    .hero-trust { display: flex; gap: 2rem; }
+    .trust-item { display: flex; flex-direction: column; }
+    .trust-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--teal); line-height: 1; }
+    .trust-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+
+    /* HERO RIGHT */
+    .hero-right { display: flex; flex-direction: column; gap: 1rem; }
+    .info-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .info-card-title { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); margin-bottom: 1rem; }
+    .timing-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .timing-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; }
+    .timing-day { color: rgba(255,255,255,0.6); }
+    .timing-hours { color: white; font-weight: 500; }
+    .timing-badge { background: rgba(0,188,212,0.2); color: var(--teal); font-size: 0.65rem; padding: 0.2rem 0.6rem; border-radius: 50px; font-weight: 600; }
+    .services-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .service-chip { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 0.8rem; display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: rgba(255,255,255,0.8); transition: all 0.3s; cursor: pointer; }
+    .service-chip:hover { background: rgba(0,188,212,0.1); border-color: rgba(0,188,212,0.3); }
+    .service-chip span:first-child { font-size: 1.1rem; }
+
+    /* SERVICES */
+    .services { padding: 6rem 3rem; background: var(--white); }
+    .sec-head { text-align: center; max-width: 550px; margin: 0 auto 4rem; }
+    .sec-tag { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sky); display: block; margin-bottom: 0.8rem; font-weight: 600; }
+    .sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: var(--navy); line-height: 1.25; }
+    .sec-title em { font-style: italic; color: var(--sky); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .svc-card { background: var(--cream); border-radius: 16px; padding: 2rem; border: 1px solid rgba(33,150,243,0.08); transition: all 0.3s; }
+    .svc-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(21,101,192,0.12); border-color: var(--sky); background: white; }
+    .svc-icon { font-size: 2.2rem; margin-bottom: 1.2rem; }
+    .svc-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: 0.6rem; }
+    .svc-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+    .svc-price { margin-top: 1.2rem; font-size: 0.82rem; color: var(--sky); font-weight: 600; }
+
+    /* DOCTOR */
+    .doctor-section { padding: 6rem 3rem; background: var(--light); }
+    .doctor-inner { max-width: 900px; margin: 3rem auto 0; display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: center; }
+    .doctor-visual { background: linear-gradient(135deg, #e3f2fd, #b3e5fc); border-radius: 20px; height: 360px; display: flex; align-items: center; justify-content: center; font-size: 8rem; position: relative; }
+    .doctor-badge { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: white; border-radius: 10px; padding: 0.8rem 1.5rem; text-align: center; box-shadow: 0 8px 25px rgba(13,27,62,0.12); white-space: nowrap; }
+    .badge-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+    .badge-spec { font-size: 0.72rem; color: var(--sky); font-weight: 600; }
+    .doctor-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+    .doctor-qual { font-size: 0.85rem; color: var(--sky); font-weight: 600; margin-bottom: 1.5rem; }
+    .doctor-bio { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 2rem; font-weight: 300; }
+    .doctor-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fact { background: white; border-radius: 12px; padding: 1rem; text-align: center; }
+    .fact-num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--sky); }
+    .fact-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* BOOKING */
+    .booking { padding: 6rem 3rem; background: var(--navy); }
+    .booking-inner { max-width: 950px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .booking-left .sec-title { color: white; }
+    .booking-left p { color: rgba(255,255,255,0.55); font-size: 0.92rem; line-height: 1.8; margin: 1.2rem 0 2rem; font-weight: 300; }
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+    .ci { display: flex; align-items: center; gap: 1rem; font-size: 0.88rem; color: rgba(255,255,255,0.7); }
+    .ci-icon { width: 38px; height: 38px; background: rgba(0,188,212,0.12); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .booking-form { background: white; border-radius: 20px; padding: 2.5rem; }
+    .form-head { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 1.5rem; }
+    .fg { margin-bottom: 1.1rem; }
+    .fg label { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    .fg input, .fg select { width: 100%; padding: 0.75rem 1rem; border: 1.5px solid rgba(33,150,243,0.15); border-radius: 9px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; color: var(--text); outline: none; transition: border-color 0.3s; background: var(--cream); }
+    .fg input:focus, .fg select:focus { border-color: var(--sky); background: white; }
+    .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .sub-btn { width: 100%; padding: 0.95rem; background: linear-gradient(135deg, var(--sky), var(--teal)); color: white; border: none; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 0.5rem; }
+    .sub-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(33,150,243,0.4); }
+
+    /* FOOTER */
+    footer { background: #060d1f; padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .fl { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: white; }
+    .fl span { color: var(--teal); }
+    .ft { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+
+    /* CHAT */
+    .chat-fab {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky), var(--teal));
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+      box-shadow: 0 4px 24px rgba(33,150,243,0.5);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .chat-fab:hover { transform: scale(1.1); box-shadow: 0 6px 32px rgba(33,150,243,0.7); }
+    .chat-badge { position: absolute; top: -3px; right: -3px; width: 17px; height: 17px; background: #f44336; border-radius: 50%; font-size: 0.6rem; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 2px solid white; }
+
+    .chat-panel {
+      position: fixed; bottom: 6.5rem; right: 2rem;
+      width: 340px; background: white; border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(13,27,62,0.18);
+      z-index: 998; display: none; flex-direction: column;
+      border: 1px solid rgba(33,150,243,0.1); overflow: hidden;
+    }
+    .chat-panel.open { display: flex; animation: popUp 0.3s ease; }
+    @keyframes popUp { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .cp-header {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      padding: 1.2rem 1.4rem; display: flex; align-items: center; gap: 0.8rem;
+    }
+    .cp-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--sky), var(--teal)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .cp-info h4 { font-size: 0.88rem; color: white; font-weight: 600; }
+    .cp-info p { font-size: 0.68rem; color: rgba(255,255,255,0.55); }
+    .cp-dot { width: 8px; height: 8px; border-radius: 50%; background: #4caf50; margin-left: auto; box-shadow: 0 0 6px #4caf50; flex-shrink: 0; }
+
+    .lang-bar { display: flex; gap: 0.4rem; padding: 0.7rem 1rem; background: var(--light); border-bottom: 1px solid rgba(33,150,243,0.08); }
+    .lb { flex: 1; padding: 0.28rem; border: 1px solid rgba(33,150,243,0.2); background: white; border-radius: 6px; font-size: 0.68rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .lb.active { background: var(--sky); color: white; border-color: var(--sky); }
+
+    .cp-msgs { padding: 1rem; height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; }
+    .cp-msgs::-webkit-scrollbar { width: 3px; }
+    .cp-msgs::-webkit-scrollbar-thumb { background: var(--light); border-radius: 10px; }
+    .m { max-width: 84%; padding: 0.65rem 0.95rem; font-size: 0.8rem; line-height: 1.55; border-radius: 12px; white-space: pre-line; }
+    .m.bot { background: var(--light); color: var(--text); border-radius: 4px 12px 12px 12px; align-self: flex-start; }
+    .m.user { background: var(--sky); color: white; border-radius: 12px 12px 4px 12px; align-self: flex-end; }
+    .typing-ind { display: flex; gap: 4px; padding: 0.65rem 0.95rem; background: var(--light); width: fit-content; border-radius: 4px 12px 12px 12px; align-self: flex-start; }
+    .typing-ind span { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); animation: td 1.2s infinite; }
+    .typing-ind span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-ind span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes td { 0%,60%,100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-6px); opacity: 1; } }
+
+    .qr-area { padding: 0 1rem 0.7rem; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .qr { font-size: 0.68rem; padding: 0.28rem 0.7rem; border: 1px solid rgba(33,150,243,0.22); color: var(--sky); cursor: pointer; transition: all 0.2s; background: transparent; border-radius: 20px; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .qr:hover { background: var(--sky); color: white; }
+
+    .cp-input-row { padding: 0.75rem; display: flex; gap: 0.5rem; border-top: 1px solid rgba(33,150,243,0.08); }
+    .cp-input { flex: 1; padding: 0.6rem 0.9rem; border: 1.5px solid rgba(33,150,243,0.18); border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8rem; outline: none; color: var(--text); background: var(--cream); }
+    .cp-input:focus { border-color: var(--sky); background: white; }
+    .cp-send { padding: 0.6rem 1rem; background: var(--sky); border: none; color: white; border-radius: 10px; cursor: pointer; font-size: 0.85rem; transition: background 0.2s; }
+    .cp-send:hover { background: var(--navy); }
+
+    /* WA */
+    .wa { position: fixed; bottom: 2rem; left: 2rem; display: flex; align-items: center; gap: 0.7rem; background: #25d366; color: white; padding: 0.75rem 1.2rem; border-radius: 50px; text-decoration: none; font-size: 0.78rem; font-weight: 600; box-shadow: 0 4px 20px rgba(37,211,102,0.35); transition: transform 0.3s; z-index: 999; }
+    .wa:hover { transform: translateY(-3px); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .hero-inner { grid-template-columns: 1fr; padding: 2rem 1.5rem; gap: 2rem; }
+      .hero-right { display: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .doctor-inner { grid-template-columns: 1fr; }
+      .booking-inner { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; text-align: center; }
+      .chat-panel { width: calc(100vw - 2rem); right: 1rem; }
+      section, .services, .doctor-section, .booking { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<div class="demo-banner">
+  🦷 This is a <strong>DEMO</strong> — SmileCare is a fictional clinic built to showcase Nexora's work. Want this for your clinic? <a href="https://api.whatsapp.com/send?phone=919529355906">WhatsApp Nexora →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark">🦷</div>
+    <div class="logo-text">Smile<span>Care</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#doctor">Our Doctor</a></li>
+    <li><a href="#booking">Book Appointment</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-pill">✦ Trusted Dental Care — Satara</div>
+      <h1>Your Perfect<br><em>Smile</em> Starts<br>Here</h1>
+      <p class="hero-sub">Modern dental care with a gentle touch. From routine checkups to advanced treatments — we make every visit comfortable and stress-free.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-main">Book Appointment</a>
+        <a href="#services" class="btn-ghost">View Services</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><div class="trust-num">3000+</div><div class="trust-label">Happy Patients</div></div>
+        <div class="trust-item"><div class="trust-num">12+</div><div class="trust-label">Years Experience</div></div>
+        <div class="trust-item"><div class="trust-num">24/7</div><div class="trust-label">AI Support</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="info-card">
+        <div class="info-card-title">🕐 Clinic Timings</div>
+        <div class="timing-list">
+          <div class="timing-row"><span class="timing-day">Mon – Fri</span><span class="timing-hours">9:00 AM – 8:00 PM</span><span class="timing-badge">Open</span></div>
+          <div class="timing-row"><span class="timing-day">Saturday</span><span class="timing-hours">9:00 AM – 6:00 PM</span><span class="timing-badge">Open</span></div>
+          <div class="timing-row"><span class="timing-day">Sunday</span><span class="timing-hours">10:00 AM – 2:00 PM</span><span class="timing-badge">Open</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">🦷 Quick Services</div>
+        <div class="services-row">
+          <div class="service-chip"><span>🦷</span><span>Cleaning</span></div>
+          <div class="service-chip"><span>⚪</span><span>Whitening</span></div>
+          <div class="service-chip"><span>🔧</span><span>Root Canal</span></div>
+          <div class="service-chip"><span>😁</span><span>Braces</span></div>
+          <div class="service-chip"><span>🦴</span><span>Implants</span></div>
+          <div class="service-chip"><span>👶</span><span>Kids Dental</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="sec-head">
+    <span class="sec-tag">What We Offer</span>
+    <h2 class="sec-title">Complete <em>dental</em> care<br>under one roof</h2>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card"><div class="svc-icon">🦷</div><div class="svc-name">Dental Cleaning</div><div class="svc-desc">Professional scaling and polishing to remove plaque and tartar for a healthier, brighter smile.</div><div class="svc-price">Starting ₹500</div></div>
+    <div class="svc-card"><div class="svc-icon">⚪</div><div class="svc-name">Teeth Whitening</div><div class="svc-desc">Advanced whitening treatments to brighten your smile by several shades in one session.</div><div class="svc-price">Starting ₹3,000</div></div>
+    <div class="svc-card"><div class="svc-icon">🔧</div><div class="svc-name">Root Canal</div><div class="svc-desc">Painless root canal treatment using modern techniques to save your natural tooth.</div><div class="svc-price">Starting ₹4,000</div></div>
+    <div class="svc-card"><div class="svc-icon">😁</div><div class="svc-name">Braces & Aligners</div><div class="svc-desc">Metal braces and clear aligners to straighten teeth and correct bite issues comfortably.</div><div class="svc-price">Starting ₹25,000</div></div>
+    <div class="svc-card"><div class="svc-icon">🦴</div><div class="svc-name">Dental Implants</div><div class="svc-desc">Permanent tooth replacement with titanium implants for a natural look and feel.</div><div class="svc-price">Starting ₹18,000</div></div>
+    <div class="svc-card"><div class="svc-icon">👶</div><div class="svc-name">Kids Dentistry</div><div class="svc-desc">Child-friendly dental care with a gentle approach to make every visit fun and stress-free.</div><div class="svc-price">Starting ₹300</div></div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section id="doctor" class="doctor-section">
+  <div class="sec-head">
+    <span class="sec-tag">Meet Your Doctor</span>
+    <h2 class="sec-title">Experienced &amp; <em>caring</em> hands</h2>
+  </div>
+  <div class="doctor-inner">
+    <div class="doctor-visual">
+      👨‍⚕️
+      <div class="doctor-badge">
+        <div class="badge-name">Dr. Amit Kulkarni</div>
+        <div class="badge-spec">BDS, MDS — Oral Surgeon</div>
+      </div>
+    </div>
+    <div class="doctor-info">
+      <h3>Dr. Amit Kulkarni</h3>
+      <div class="doctor-qual">BDS, MDS (Oral & Maxillofacial Surgery) · 12 Years Experience</div>
+      <p class="doctor-bio">Dr. Kulkarni is a highly experienced dental surgeon specializing in painless treatments and smile makeovers. Trained at a top dental college in Pune, he has treated over 3,000 patients across Satara with compassion and precision.</p>
+      <div class="doctor-facts">
+        <div class="fact"><div class="fact-num">3000+</div><div class="fact-label">Patients Treated</div></div>
+        <div class="fact"><div class="fact-num">12</div><div class="fact-label">Years Experience</div></div>
+        <div class="fact"><div class="fact-num">4.9★</div><div class="fact-label">Google Rating</div></div>
+        <div class="fact"><div class="fact-num">100%</div><div class="fact-label">Painless Promise</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="booking">
+  <div class="booking-inner">
+    <div class="booking-left">
+      <span class="sec-tag" style="color:var(--teal)">Book a Visit</span>
+      <h2 class="sec-title">Book your <em>appointment</em> easily</h2>
+      <p>Fill the form or chat with our AI assistant — available 24/7 in English, Hindi & Marathi. No waiting on hold, no missed calls ever.</p>
+      <div class="contact-items">
+        <div class="ci"><div class="ci-icon">📞</div>+91 95293 55906</div>
+        <div class="ci"><div class="ci-icon">💬</div>WhatsApp same number</div>
+        <div class="ci"><div class="ci-icon">📍</div>Main Road, Near ST Stand, Satara</div>
+        <div class="ci"><div class="ci-icon">⏰</div>Mon–Sat: 9AM–8PM · Sun: 10AM–2PM</div>
+      </div>
+    </div>
+    <div class="booking-form">
+      <div class="form-head">Book Appointment</div>
+      <div class="fg"><label>Full Name</label><input type="text" placeholder="Your name"/></div>
+      <div class="fg-row">
+        <div class="fg"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+        <div class="fg"><label>Date</label><input type="date"/></div>
+      </div>
+      <div class="fg"><label>Treatment Needed</label>
+        <select>
+          <option>Select treatment</option>
+          <option>Dental Cleaning</option>
+          <option>Teeth Whitening</option>
+          <option>Root Canal</option>
+          <option>Braces / Aligners</option>
+          <option>Dental Implants</option>
+          <option>Kids Dentistry</option>
+          <option>General Checkup</option>
+        </select>
+      </div>
+      <div class="fg"><label>Preferred Time</label>
+        <select>
+          <option>Morning (9AM–12PM)</option>
+          <option>Afternoon (12PM–4PM)</option>
+          <option>Evening (4PM–8PM)</option>
+        </select>
+      </div>
+      <button class="sub-btn" onclick="alert('Appointment request sent! We will confirm on WhatsApp within minutes. Thank you! 😊')">Confirm Appointment →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">Smile<span>Care</span> Dental Clinic</div>
+  <div class="ft">© 2026 SmileCare Dental Clinic, Satara · Powered by Nexora AI</div>
+  <div class="ft">Main Road, Near ST Stand, Satara</div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="wa" href="https://api.whatsapp.com/send?phone=919529355906" target="_blank">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  WhatsApp Us
+</a>
+
+<!-- CHAT FAB -->
+<button class="chat-fab" onclick="toggleChat()">
+  💬
+  <div class="chat-badge">1</div>
+</button>
+
+<!-- CHAT PANEL -->
+<div class="chat-panel" id="chatPanel">
+  <div class="cp-header">
+    <div class="cp-avatar">🦷</div>
+    <div class="cp-info">
+      <h4>SmileCare AI Assistant</h4>
+      <p>Replies instantly • 24/7 available</p>
+    </div>
+    <div class="cp-dot"></div>
+  </div>
+  <div class="lang-bar">
+    <button class="lb active" onclick="setLang('en',this)">English</button>
+    <button class="lb" onclick="setLang('hi',this)">हिंदी</button>
+    <button class="lb" onclick="setLang('mr',this)">मराठी</button>
+  </div>
+  <div class="cp-msgs" id="cpMsgs"></div>
+  <div class="qr-area" id="qrArea"></div>
+  <div class="cp-input-row">
+    <input class="cp-input" id="cpInput" placeholder="Ask anything..." onkeypress="if(event.key==='Enter') sendMsg()"/>
+    <button class="cp-send" onclick="sendMsg()">→</button>
+  </div>
+</div>
+
+<script>
+  let lang = 'en';
+  let chatOpened = false;
+
+  const L = {
+    en: {
+      greeting: "Hello! 👋 Welcome to SmileCare Dental Clinic. I'm your AI assistant. How can I help you today?",
+      qr: ["Book appointment", "Clinic timings", "Treatment fees", "Does it hurt?"],
+      r: {
+        book: "To book an appointment:\n📅 Share your preferred date & time\n📞 Or call us: +91 95293 55906\n💬 WhatsApp same number\n\nWe'll confirm within minutes! 😊",
+        timing: "🕐 Our Timings:\n• Mon–Fri: 9AM – 8PM\n• Saturday: 9AM – 6PM\n• Sunday: 10AM – 2PM\n\nWalk-ins welcome!",
+        fee: "💰 Treatment Fees:\n• Consultation: ₹200\n• Cleaning: ₹500+\n• Root Canal: ₹4,000+\n• Whitening: ₹3,000+\n• Braces: ₹25,000+\n• Implants: ₹18,000+",
+        hurt: "😊 We use the latest painless techniques! Most patients are surprised by how comfortable treatments are. Dr. Kulkarni ensures a gentle experience every time.",
+        default: "Thank you for your message! For quick help call +91 95293 55906 or WhatsApp us. We respond within minutes! 🦷"
+      }
+    },
+    hi: {
+      greeting: "नमस्ते! 👋 SmileCare डेंटल क्लिनिक में आपका स्वागत है। मैं आपका AI सहायक हूं। आज कैसे मदद करूं?",
+      qr: ["अपॉइंटमेंट बुक करें", "क्लिनिक का समय", "इलाज की फीस", "क्या दर्द होगा?"],
+      r: {
+        book: "अपॉइंटमेंट के लिए:\n📅 अपनी पसंदीदा तारीख बताएं\n📞 कॉल करें: +91 95293 55906\n💬 WhatsApp same number\n\nहम कुछ ही मिनटों में confirm करेंगे! 😊",
+        timing: "🕐 क्लिनिक का समय:\n• सोम–शुक्र: 9AM – 8PM\n• शनिवार: 9AM – 6PM\n• रविवार: 10AM – 2PM",
+        fee: "💰 इलाज की फीस:\n• परामर्श: ₹200\n• सफाई: ₹500+\n• रूट कैनाल: ₹4,000+\n• व्हाइटनिंग: ₹3,000+\n• ब्रेसेस: ₹25,000+",
+        hurt: "😊 हम सबसे आधुनिक दर्द-रहित तकनीक उपयोग करते हैं! Dr. Kulkarni हर इलाज को बहुत आराम से करते हैं।",
+        default: "धन्यवाद! जल्दी मदद के लिए +91 95293 55906 पर कॉल या WhatsApp करें। हम मिनटों में जवाब देते हैं! 🦷"
+      }
+    },
+    mr: {
+      greeting: "नमस्कार! 👋 SmileCare डेंटल क्लिनिकमध्ये आपले स्वागत आहे. मी आपला AI सहाय्यक आहे. आज कशी मदत करू?",
+      qr: ["अपॉइंटमेंट बुक करा", "क्लिनिकची वेळ", "उपचाराची फी", "दुखेल का?"],
+      r: {
+        book: "अपॉइंटमेंटसाठी:\n📅 आपली पसंतीची तारीख सांगा\n📞 कॉल करा: +91 95293 55906\n💬 WhatsApp same number\n\nआम्ही काही मिनिटांत confirm करू! 😊",
+        timing: "🕐 क्लिनिकची वेळ:\n• सोम–शुक्र: 9AM – 8PM\n• शनिवार: 9AM – 6PM\n• रविवार: 10AM – 2PM",
+        fee: "💰 उपचाराची फी:\n• सल्ला: ₹200\n• साफसफाई: ₹500+\n• रूट कॅनाल: ₹4,000+\n• व्हाइटनिंग: ₹3,000+\n• ब्रेसेस: ₹25,000+",
+        hurt: "😊 आम्ही सर्वात आधुनिक वेदनारहित तंत्र वापरतो! Dr. Kulkarni प्रत्येक उपचार अत्यंत सौम्यपणे करतात।",
+        default: "धन्यवाद! त्वरित मदतीसाठी +91 95293 55906 वर कॉल किंवा WhatsApp करा. आम्ही मिनिटांत उत्तर देतो! 🦷"
+      }
+    }
+  };
+
+  function toggleChat() {
+    const panel = document.getElementById('chatPanel');
+    panel.classList.toggle('open');
+    if (!chatOpened) { chatOpened = true; initChat(); }
+    document.querySelector('.chat-badge').style.display = 'none';
+  }
+
+  function openChat() {
+    const panel = document.getElementById('chatPanel');
+    panel.classList.add('open');
+    if (!chatOpened) { chatOpened = true; initChat(); }
+    document.querySelector('.chat-badge').style.display = 'none';
+  }
+
+  function initChat() {
+    showTyping();
+    setTimeout(() => { removeTyping(); addMsg(L[lang].greeting, 'bot'); showQR(); }, 1000);
+  }
+
+  function setLang(l, btn) {
+    lang = l;
+    document.querySelectorAll('.lb').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('cpMsgs').innerHTML = '';
+    document.getElementById('qrArea').innerHTML = '';
+    chatOpened = false;
+    initChat();
+    chatOpened = true;
+  }
+
+  function showQR() {
+    const area = document.getElementById('qrArea');
+    area.innerHTML = '';
+    L[lang].qr.forEach(q => {
+      const b = document.createElement('button');
+      b.className = 'qr'; b.textContent = q;
+      b.onclick = () => quickReply(q);
+      area.appendChild(b);
+    });
+  }
+
+  function quickReply(text) {
+    document.getElementById('cpInput').value = text;
+    sendMsg();
+  }
+
+  function sendMsg() {
+    const input = document.getElementById('cpInput');
+    const text = input.value.trim();
+    if (!text) return;
+    addMsg(text, 'user');
+    input.value = '';
+    document.getElementById('qrArea').innerHTML = '';
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      const k = text.toLowerCase();
+      const r = L[lang].r;
+      let reply = r.default;
+      if (k.includes('book') || k.includes('appoint') || k.includes('बुक') || k.includes('अपॉइ')) reply = r.book;
+      else if (k.includes('time') || k.includes('timing') || k.includes('hour') || k.includes('समय') || k.includes('वेळ')) reply = r.timing;
+      else if (k.includes('fee') || k.includes('cost') || k.includes('price') || k.includes('फीस') || k.includes('फी') || k.includes('charge')) reply = r.fee;
+      else if (k.includes('hurt') || k.includes('pain') || k.includes('दर्द') || k.includes('दुख')) reply = r.hurt;
+      addMsg(reply, 'bot');
+    }, 1100);
+  }
+
+  function addMsg(text, type) {
+    const msgs = document.getElementById('cpMsgs');
+    const div = document.createElement('div');
+    div.className = `m ${type}`; div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function showTyping() {
+    const msgs = document.getElementById('cpMsgs');
+    const div = document.createElement('div');
+    div.className = 'typing-ind'; div.id = 'typingInd';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typingInd');
+    if (t) t.remove();
+  }
+</script>
+</body>
+</html>
